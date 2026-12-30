@@ -1,0 +1,33 @@
+`timescale 1ns / 1ps
+module RCA8b_tb();
+reg [7:0] A, B;
+reg Cin;
+wire [7:0] S;
+wire Cout;
+
+RCA8b R1(A, B, Cin, S, Cout);
+
+initial
+begin
+A = 0; B = 0; Cin = 0;
+#100;
+A = 10; B = 20; Cin = 0;
+#100;
+A = 30; B = 40; Cin = 0;
+#100;
+A = 50; B = 60; Cin = 0;
+#100;
+A = 100; B = 100; Cin = 0;
+#100;
+A = 100; B = 100; Cin = 1;
+#100;
+A = 127; B = 127; Cin = 0;
+#100;
+A = 255; B = 0; Cin = 1;
+#100;
+A = 255; B = 255; Cin = 0;
+#100;
+A = 255; B = 255; Cin = 1;
+#100;
+end
+endmodule

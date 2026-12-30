@@ -1,0 +1,13 @@
+`timescale 1ns / 1ps
+
+module RCA2b(A,B,Cin,S,Cout);
+input[1:0]A,B;
+input Cin;
+output[1:0]S;
+output Cout;
+wire C1;
+
+FA R1(A[0],B[0],Cin,S[0],C1);
+FA R2(A[1],B[1],C1,S[1],Cout);
+
+endmodule

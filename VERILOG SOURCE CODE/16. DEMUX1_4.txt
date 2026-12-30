@@ -1,0 +1,12 @@
+`timescale 1ns / 1ps
+
+module DEMUX1_4(D,S,Y);
+    input D;          // Single input
+    input [1:0] S;    // 2-bit Select lines
+    output [3:0] Y;   // 4 Outputs
+
+    assign Y[0] = D & ~S[1] & ~S[0]; 
+    assign Y[1] = D & ~S[1] &  S[0];  
+    assign Y[2] = D &  S[1] & ~S[0];  
+    assign Y[3] = D &  S[1] &  S[0];  
+endmodule

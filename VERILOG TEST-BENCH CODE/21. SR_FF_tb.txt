@@ -1,0 +1,44 @@
+`timescale 1ns / 1ps
+module SR_FF_tb();
+
+reg S,R,clk,rst;
+wire Q;
+
+SR_FF A1(S,R,clk,rst,Q);
+
+always #50 clk = ~clk;
+
+initial
+begin
+    clk = 0;
+    S = 0;
+    R = 0;
+    rst = 1;
+    #100;
+
+    rst = 0;
+    S = 0; R = 0;
+    #100;
+
+    S = 1; R = 0;
+    #100;
+
+    S = 0; R = 0;
+    #100;
+
+    S = 0; R = 1;
+    #100;
+
+    S = 0; R = 0;
+    #100;
+
+    S = 1; R = 0;
+    #100;
+
+    rst = 1;
+    #100;
+
+    $finish;
+end
+
+endmodule

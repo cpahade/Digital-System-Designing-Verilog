@@ -1,0 +1,15 @@
+`timescale 1ns / 1ps
+
+module D_FF(D,Q,Clk,Rst);
+input D,Rst;
+input Clk;
+output reg Q;
+
+always @ (posedge Clk)
+begin
+    if(Rst)
+     begin Q <= 0; end
+    else 
+       begin Q <= D; end
+ end 
+endmodule

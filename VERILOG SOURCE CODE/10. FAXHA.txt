@@ -1,0 +1,12 @@
+`timescale 1ns / 1ps
+
+module FAXHA(A,B,Cin,Sum,Cout);
+input A,B,Cin;
+output Sum,Cout;
+wire Sum1,C1,C2;
+
+HA HA1(A,B,Sum1,C1);
+HA HA2(Sum1,Cin,Sum,C2);
+assign Cout = C1|C2;
+
+endmodule

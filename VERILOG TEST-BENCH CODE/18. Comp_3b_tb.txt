@@ -1,0 +1,29 @@
+`timescale 1ns / 1ps
+module Comp_3b_tb();
+
+reg [2:0] A,B;
+wire GT,LT,EQ;
+
+Comp_3b A1(A,B,GT,LT,EQ);
+
+initial
+begin
+    A = 3'b000; B = 3'b000;
+    #100;
+    A = 3'b001; B = 3'b010;
+    #100;
+    A = 3'b010; B = 3'b001;
+    #100;
+    A = 3'b011; B = 3'b011;
+    #100;
+    A = 3'b100; B = 3'b111;
+    #100;
+    A = 3'b111; B = 3'b100;
+    #100;
+    A = 3'b101; B = 3'b101;
+    #100;
+
+    $finish;
+end
+
+endmodule

@@ -1,0 +1,17 @@
+`timescale 1ns / 1ps
+module NAND_tb();
+reg a,b;
+wire y;
+NAND A4(a,b,y);
+initial
+begin
+a = 0; b = 0;
+#100;
+a = 0; b = 1;
+#100;
+a = 1; b = 0;
+#100;
+a = 1; b = 1;
+#100;
+end
+endmodule

@@ -1,0 +1,38 @@
+`timescale 1ns / 1ps
+module D_FF_tb();
+
+reg D,Rst,Clk;
+wire Q;
+
+D_FF A1(D,Q,Clk,Rst);
+
+always #50 Clk = ~Clk;
+
+initial
+begin
+    Clk = 0;
+    D = 0;
+    Rst = 1;
+    #100;
+
+    Rst = 0;
+    D = 1;
+    #100;
+
+    D = 0;
+    #100;
+
+    D = 1;
+    #100;
+
+    Rst = 1;
+    #100;
+
+    Rst = 0;
+    D = 0;
+    #100;
+
+    $finish;
+end
+
+endmodule
